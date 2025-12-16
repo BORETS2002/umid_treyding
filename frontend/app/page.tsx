@@ -17,7 +17,10 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('http://localhost:8000/api/signals')
+    // 100% Free Deployment: Backend URL from Render
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+
+    fetch(`${API_URL}/api/signals`)
       .then((res) => res.json())
       .then((data) => {
         setSignals(data);
